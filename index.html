@@ -1126,8 +1126,8 @@
             const context = canvas.getContext("2d");
 
             const frameCount = 121;
-            // Formata o index com 5 zeros (ex: 00001.png, 00010.png)
-            const currentFrame = index => `assets/img/hero-sequence/${(index + 1).toString().padStart(5, '0')}.png`;
+            // Formata o index com 5 zeros (ex: 00001.webp, 00010.webp)
+            const currentFrame = index => `assets/img/hero-section/${(index + 1).toString().padStart(5, '0')}.webp`;
 
             const images = [];
             const canvasObj = { frame: 0 };
