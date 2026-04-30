@@ -552,7 +552,7 @@
                 <!-- 1. Camada de Fundo: Vídeo (Canvas) -->
                 <div
                     class="video-container absolute inset-y-0 right-0 w-full md:w-[65%] z-0 [animation:fadeSlideIn_1.2s_ease-out_0.1s_both] animate-on-scroll">
-                    <canvas id="hero-canvas" class="w-full h-full object-cover object-center md:object-contain md:object-right"></canvas>
+                    <canvas id="hero-canvas" class="w-full h-full object-contain object-center scale-90 md:scale-100 md:object-right"></canvas>
                 </div>
 
                 <!-- 2. Camada Intermediária: Degradê e Efeitos -->
@@ -1221,7 +1221,7 @@
             // Fade out the text and overlay early on scroll (Mobile only)
             gsap.matchMedia().add("(max-width: 767px)", () => {
                 gsap.to("#hero-text-content, #hero-mobile-overlay", {
-                    opacity: 0,
+                    autoAlpha: 0, // autoAlpha manipula opacity e visibility para ocultar completamente
                     scrollTrigger: {
                         trigger: ".hero-wrapper",
                         start: "top top",
