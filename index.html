@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOEI X-SPR PRO </title>
+
+    <!-- Google Fonts baseadas no Design System -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Renok Webflow CSS -->
+    <link href="assets/renok.webflow.io/assets/renok_42a779c231a7.css" rel="stylesheet" type="text/css" />
+    <link href="assets/renok.webflow.io/assets/css_b9c4f7d9133e.css" media="all" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ds: {
+                            bg: '#0a0a0a',
+                            surface: 'rgba(255, 255, 255, 0.03)',
+                            'surface-hover': 'rgba(255, 255, 255, 0.05)',
+                            border: 'rgba(255, 255, 255, 0.05)',
+                            'text-primary': '#ebebeb',
+                            'text-secondary': '#aaa',
+                            accent: '#ff4b4b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'serif'],
+                        sans: ['"Inter Tight"', 'sans-serif'],
+                        tight: ['"Inter Tight"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Scroll Animation System (Nebula-style) -->
+    <style>
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(32px);
+                filter: blur(6px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        .animate-on-scroll {
+            animation-play-state: paused !important;
+        }
+
+        .animate-on-scroll.animate {
+            animation-play-state: running !important;
+        }
+    </style>
+    <script>
+            (function () {
+                const once = true;
+                if (!window.__inViewIO) {
+                    window.__inViewIO = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('animate');
+                                if (once) window.__inViewIO.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+                }
+                window.initInViewAnimations = function (selector) {
+                    selector = selector || '.animate-on-scroll';
+                    document.querySelectorAll(selector).forEach(function (el) {
+                        window.__inViewIO.observe(el);
+                    });
+                };
+                document.addEventListener('DOMContentLoaded', function () { initInViewAnimations(); });
+            })();
+    </script>
+
+    <!-- Cart Styles -->
+    <style>
+        /* Cart icon shake animation */
+        @keyframes cart-shake {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            15% {
+                transform: rotate(-18deg) scale(1.2);
+            }
+
+            30% {
+                transform: rotate(14deg) scale(1.15);
+            }
+
+            45% {
+                transform: rotate(-10deg) scale(1.1);
+            }
+
+            60% {
+                transform: rotate(6deg) scale(1.05);
+            }
+
+            75% {
+                transform: rotate(-4deg) scale(1.02);
+            }
+        }
+
+        .cart-shake {
+            animation: cart-shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+
+        /* Cart item entrance */
+        @keyframes item-slide-in {
+            from {
+                opacity: 0;
+                transform: translateX(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cart-item-enter {
+            animation: item-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Checkout button shimmer */
+        @keyframes shimmer {
+            0% {
+                background-position: -400px 0;
+            }
+
+            100% {
+                background-position: 400px 0;
+            }
+        }
+
+        #cart-checkout:hover {
+            background: linear-gradient(135deg, #ff4b4b, #cc2222) !important;
+        }
+
+        /* Cart footer shown state */
+        #cart-footer.is-visible {
+            display: flex !important;
+        }
+
+        /* Scrollbar inside cart */
+        #cart-items::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #cart-items::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #cart-items::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+    </style>
+
+    <!-- Custom Scrollbar & Estilos Únicos -->
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ebebeb;
+            overflow-x: hidden;
+            font-family: 'Inter Tight', sans-serif;
+        }
+
+        /* Otimização de GPU para o Vídeo */
+        #hero-video {
+            will-change: transform, contents;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        /* Custom Scrollbar Apple/Stripe Style */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        /* Efeito de Pingo (Renok Style) */
+        .pingo-container {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+
+        .pingo-line-wrap {
+            position: relative;
+            height: 100%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .pingo-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.4), transparent);
+            will-change: transform;
+            animation: pingo-move-down 4s linear infinite;
+        }
+
+        .pingo-line.second {
+            top: -100%;
+        }
+
+        @keyframes pingo-move-down {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        /* Variantes de tempo para naturalidade */
+        .pingo-line-wrap:nth-child(2) .pingo-line {
+            animation-duration: 6s;
+            animation-delay: -1s;
+        }
+
+        .pingo-line-wrap:nth-child(3) .pingo-line {
+            animation-duration: 3s;
+            animation-delay: -2s;
+        }
+
+        .pingo-line-wrap:nth-child(4) .pingo-line {
+            animation-duration: 5s;
+            animation-delay: -0.5s;
+        }
+
+        .pingo-line-wrap:nth-child(5) .pingo-line {
+            animation-duration: 4.5s;
+            animation-delay: -3s;
+        }
+
+        /* Estilos da Seção de Features (Apple Style Accordion) */
+        .features-section {
+            background-color: #050505;
+            color: #fff;
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .accordion-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 24px 32px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .accordion-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .accordion-card.active {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease, background 0.5s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-card.active .card-icon {
+            transform: rotate(45deg);
+            background: var(--ds-accent, #ff4b4b);
+        }
+
+        .card-icon svg {
+            width: 14px;
+            height: 14px;
+            stroke: #fff;
+        }
+
+        .card-title {
+            font-family: 'Inter Tight', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #ebebeb;
+            margin: 0;
+        }
+
+        /* Estilo das Setas de Navegação */
+        .nav-arrow-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #aaa;
+        }
+
+        .nav-arrow-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .nav-arrow-btn:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .nav-arrow-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* --- Renok Button Animation Override (CSS Pure Reimplementation) --- */
+        /* 
+           How it works in Renok/Webflow IX2:
+           - .rt-text-one: normal flow, starts at translateY(0), exits to translateY(-120%) on hover
+           - .rt-text-two: position:absolute, starts at translateY(120%), enters to translateY(0) on hover
+           - .rt-button-text-wrap: overflow:hidden clips the animation
+        */
+
+        .rt-button-text-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rt-button-text.rt-text-one {
+            display: block;
+            transform: translateY(0%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            color: inherit;
+            /* Allow color to be set by inline style or container */
+        }
+
+        .rt-button-text.rt-text-two {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            transform: translateY(120%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            color: inherit;
+            /* Allow color to be set by inline style or container */
+        }
+
+        .rt-button:hover .rt-button-text.rt-text-one {
+            transform: translateY(-120%);
+        }
+
+        .rt-button:hover .rt-button-text.rt-text-two {
+            transform: translateY(0%);
+        }
+
+        /* Circle pulse on hover */
+        .rt-button-background-circle {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+            background-color: #ff4b4b !important;
+        }
+
+        .rt-button:hover .rt-button-background-circle {
+            transform: scale(2);
+        }
+
+
+        .card-content {
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-top: 0;
+        }
+
+        .accordion-card.active .card-content {
+            height: auto;
+            opacity: 1;
+            margin-top: 16px;
+        }
+
+        .card-content p {
+            font-family: 'Inter Tight', sans-serif;
+            font-size: 1rem;
+            color: #aaa;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .feature-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+        }
+
+        .feature-media {
+            position: absolute;
+            max-width: 95%;
+            height: auto;
+            border-radius: 24px;
+            filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.8));
+            opacity: 0;
+            visibility: hidden;
+            will-change: opacity, transform;
+            /* Máscara radial para suavizar as bordas */
+            mask-image: radial-gradient(circle, black 30%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle, black 30%, transparent 85%);
+        }
+
+        .feature-media.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        video.feature-media {
+            object-fit: contain;
+            height: 90%;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-ds-accent selection:text-white bg-black">
+
+    <!-- Global Wrapper para Estreitar o Site -->
+    <div class="max-w-[1440px] mx-auto bg-ds-bg relative shadow-[0_0_100px_rgba(0,0,0,0.8)] border-x border-ds-border">
+
+        <!-- Floating Island Header / Navbar -->
+        <header
+            class="fixed top-8 left-1/2 -translate-x-1/2 z-50 w-full max-w-[1200px] px-8 flex justify-between items-center transition-all duration-300"
+            id="navbar">
+
+            <!-- Logo Island -->
+            <div class="bg-black/80 border border-white/10 rounded-full px-8 h-[56px] shadow-2xl flex items-center">
+                <div class="font-tight text-2xl tracking-wide text-ds-text-primary font-thin">Apex.</div>
+            </div>
+
+            <!-- Links Island -->
+            <nav
+                class="hidden md:flex bg-black/80 border border-white/10 rounded-full px-14 h-[56px] shadow-2xl items-center gap-10">
+                <a href="index.html"
+                    class="text-ds-text-secondary hover:text-ds-text-primary text-[12px] uppercase tracking-[0.2em] font-tight transition-colors">INICIAL</a>
+                <a href="#specs"
+                    class="text-ds-text-secondary hover:text-ds-text-primary text-[12px] uppercase tracking-[0.2em] font-tight transition-colors">ESPECIFICAÇÕES</a>
+                <a href="#reserve"
+                    class="text-ds-text-secondary hover:text-ds-text-primary text-[12px] uppercase tracking-[0.2em] font-tight transition-colors">RESERVE</a>
+            </nav>
+
+            <!-- Button Island (Pre-Order) -->
+            <div class="flex items-center">
+                <button id="cart-btn"
+                    class="relative flex items-center gap-3 bg-white border border-white rounded-full px-5 h-[56px] shadow-2xl hover:bg-white/90 transition-all duration-300 cursor-pointer"
+                    aria-label="Abrir carrinho">
+                    <svg id="cart-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4b4b"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="transition-transform duration-300">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span
+                        class="text-black text-[12px] uppercase tracking-[0.15em] font-tight font-bold">Carrinho</span>
+                    <span id="cart-count"
+                        class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-[#ff4b4b] text-white text-[10px] font-bold flex items-center justify-center leading-none transition-transform duration-200 scale-0">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 
+      Main Wrapper para Scroll Scrubbing 
+      Altura de 400vh permite rolagem longa enquanto o conteúdo fica "sticky".
+    -->
+        <div class="hero-wrapper h-[400vh] relative w-full">
+
+            <!-- Sticky Section: Fixado na tela enquanto durar o scroll do hero-wrapper -->
+            <section class="hero-section sticky top-0 h-screen w-full flex items-center overflow-hidden">
+
+                <!-- 1. Camada de Fundo: Vídeo (Canvas) -->
+                <div
+                    class="video-container absolute inset-y-0 right-0 w-full md:w-[65%] z-0 [animation:fadeSlideIn_1.2s_ease-out_0.1s_both] animate-on-scroll">
+                    <canvas id="hero-canvas" class="w-full h-full object-contain object-right"></canvas>
+                </div>
+
+                <!-- 2. Camada Intermediária: Degradê e Efeitos -->
+                <div
+                    class="gradient-overlay absolute inset-0 bg-gradient-to-r from-ds-bg from-[20%] via-ds-bg via-[35%] to-transparent to-[60%] z-10 pointer-events-none">
+                </div>
+
+                <!-- Glow Radial do Fundo -->
+                <div
+                    class="hero-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none z-0">
+                </div>
+
+                <!-- Shape Abstrato Suave (Estilo Apple) -->
+                <div
+                    class="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] z-0 animate-[pulse_8s_ease-in-out_infinite_alternate]">
+                </div>
+
+                <!-- 3. Camada de Conteúdo: Textos e Botões -->
+                <div class="container mx-auto px-8 md:px-12 relative z-20 flex items-center h-full pt-20">
+
+                    <div class="w-full md:w-[35%] flex flex-col justify-center items-start text-left relative">
+
+                        <!-- Pingo Effect Container -->
+                        <div class="pingo-container opacity-60">
+                            <div class="pingo-line-wrap">
+                                <div class="pingo-line"></div>
+                                <div class="pingo-line second"></div>
+                            </div>
+                            <div class="pingo-line-wrap">
+                                <div class="pingo-line"></div>
+                                <div class="pingo-line second"></div>
+                            </div>
+                            <div class="pingo-line-wrap">
+                                <div class="pingo-line"></div>
+                                <div class="pingo-line second"></div>
+                            </div>
+                            <div class="pingo-line-wrap">
+                                <div class="pingo-line"></div>
+                                <div class="pingo-line second"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="hero-badge inline-block px-4 py-1.5 border border-ds-border rounded-full text-xs font-tight font-semibold uppercase tracking-[0.15em] mb-8 bg-ds-surface backdrop-blur-sm text-ds-text-secondary [animation:fadeSlideIn_0.8s_ease-out_0.3s_both] animate-on-scroll">
+                            <span class="inline-block w-2 h-2 rounded-full bg-ds-accent mr-2"></span> Edição MotoGP
+                        </div>
+
+                        <h1
+                            class="hero-title font-tight text-6xl md:text-[5.5rem] leading-[1.05] mb-6 text-ds-text-primary tracking-tight font-semibold [animation:fadeSlideIn_0.8s_ease-out_0.4s_both] animate-on-scroll">
+                            PRECISÃO <br>
+                            <span class="italic text-ds-text-secondary">/EM MOVIMENTO</span>
+                        </h1>
+
+                        <p class="hero-subtext font-sans text-lg text-ds-text-secondary max-w-[100%] mb-12 leading-relaxed [animation:fadeSlideIn_0.8s_ease-out_0.5s_both] animate-on-scroll"
+                            style="transform: scale(0.85); transform-origin: left;">
+                            EXPERIMENTE O ÁPICE DO DESIGN AERODINÂMICO. PROJETADO PARA OS CIRCUITOS DE ALTA VELOCIDADE,
+                            CRIADO PARA MÁXIMA PROTEÇÃO E PERFORMANCE EXTREMA.
+                        </p>
+                        <div
+                            class="hero-buttons flex flex-wrap items-center gap-6 [animation:fadeSlideIn_0.8s_ease-out_0.6s_both] animate-on-scroll">
+                            <a class="rt-button w-inline-block" href="#buy">
+                                <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl"
+                                    style="background-color: #ffffff; border-color: rgba(255, 255, 255, 0);">
+                                    <div class="rt-button-full-wrap">
+                                        <div class="w-layout-vflex rt-button-text-wrap">
+                                            <div class="rt-button-text rt-text-one" style="color: #000000;">Explore Apex
+                                            </div>
+                                            <div class="rt-button-text rt-text-two" style="color: #000000;">Explore Apex
+                                            </div>
+                                        </div>
+                                        <div class="w-layout-hflex rt-button-background-circle"
+                                            style="width: 0.5rem; height: 0.5rem; background-color: #ff4b4b;"></div>
+                                        <div class="rt-button-icon-block"></div>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a class="rt-button w-inline-block" href="#specs">
+                                <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl"
+                                    style="background-color: #ffffff; border-color: rgba(255, 255, 255, 0);">
+                                    <div class="rt-button-full-wrap">
+                                        <div class="w-layout-vflex rt-button-text-wrap">
+                                            <div class="rt-button-text rt-text-one" style="color: #000000;">View Specs
+                                            </div>
+                                            <div class="rt-button-text rt-text-two" style="color: #000000;">View Specs
+                                            </div>
+                                        </div>
+                                        <div class="w-layout-hflex rt-button-background-circle"
+                                            style="width: 0.5rem; height: 0.5rem; background-color: #ff4b4b;"></div>
+                                        <div class="rt-button-icon-block"></div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- Infinite Marquee Section -->
+        <section
+            class="[animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll sm:px-6 lg:px-8 max-w-7xl z-10 mt-12 mb-7 mx-auto relative">
+            <div class="text-center mb-8">
+                <p class="uppercase text-xs font-semibold text-ds-text-secondary tracking-widest font-tight">
+                    CONFIADO POR EQUIPES DE ELITE
+                </p>
+            </div>
+            <div class="overflow-hidden relative">
+                <style>
+                    @keyframes smoothCarousel {
+                        0% {
+                            transform: translateX(0);
+                        }
+
+                        100% {
+                            transform: translateX(-50%);
+                        }
+                    }
+
+                    .carousel-wrapper {
+                        animation: smoothCarousel 30s linear infinite;
+                        width: max-content;
+                    }
+
+                    .carousel-wrapper:hover {
+                        animation-play-state: paused;
+                    }
+
+                    .marquee-item {
+                        font-family: 'Inter Tight', sans-serif;
+                        font-size: 1.5rem;
+                        font-weight: 700;
+                        letter-spacing: 0.05em;
+                        color: var(--ds-text-secondary, #a1a1aa);
+                        opacity: 0.5;
+                        transition: all 0.3s ease;
+                        white-space: nowrap;
+                        cursor: default;
+                    }
+
+                    .marquee-item:hover {
+                        opacity: 1;
+                        color: var(--ds-text-primary, #ffffff);
+                        text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+                    }
+                </style>
+
+                <div
+                    style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+                    <div class="carousel-wrapper flex gap-x-12 lg:gap-x-24">
+                        <!-- Grupo 1 -->
+                        <div class="flex items-center gap-x-12 lg:gap-x-24 shrink-0">
+                            <span class="marquee-item">DUCATI LENOVO</span>
+                            <span class="marquee-item">MM93</span>
+                            <span class="marquee-item">VR46 RACING</span>
+                            <span class="marquee-item">FG49</span>
+                            <span class="marquee-item">BK8 GRESINI</span>
+                            <span class="marquee-item">AM 73</span>
+                        </div>
+                        <!-- Grupo 2 -->
+                        <div class="flex items-center gap-x-12 lg:gap-x-24 shrink-0" aria-hidden="true">
+                            <span class="marquee-item">DUCATI LENOVO</span>
+                            <span class="marquee-item">MM93</span>
+                            <span class="marquee-item">VR46 RACING</span>
+                            <span class="marquee-item">FG49</span>
+                            <span class="marquee-item">BK8 GRESINI</span>
+                            <span class="marquee-item">AM 73</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Features Interativas (Apple Style Accordion) -->
+        <section id="specs" class="features-section relative z-20">
+            <div class="container mx-auto px-8 md:px-12">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-16">
+
+                    <!-- Coluna da Imagem/Vídeo (LEFT) -->
+                    <div
+                        class="w-full md:w-1/2 flex justify-center [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                        <div class="feature-image-wrapper">
+                            <!-- Casco Video -->
+                            <video id="media-casco" class="feature-media active" autoplay muted loop playsinline>
+                                <source src="assets/camadas.mp4" type="video/mp4">
+                            </video>
+
+                            <!-- Viseira Video -->
+                            <video id="media-viseira" class="feature-media" autoplay muted loop playsinline>
+                                <source src="assets/viseira.mp4" type="video/mp4">
+                            </video>
+
+                            <!-- Ventilação Image -->
+                            <img id="media-vent" src="assets/ventilacao.png" class="feature-media" alt="Ventilação">
+                        </div>
+                    </div>
+
+                    <!-- Coluna do Accordion + Setas (RIGHT) -->
+                    <div
+                        class="w-full md:w-1/2 flex gap-6 items-center flex-row-reverse [animation:fadeSlideIn_0.8s_ease-out_0.3s_both] animate-on-scroll">
+
+                        <!-- Navegação Lateral (Setas) -->
+                        <div class="hidden md:flex flex-col gap-3">
+                            <button id="prev-feature" class="nav-arrow-btn" title="Anterior">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            </button>
+                            <button id="next-feature" class="nav-arrow-btn" title="Próximo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="accordion-container flex-grow text-right">
+
+                            <!-- Item 1 -->
+                            <div class="accordion-card active ml-auto" data-feature="casco">
+                                <div class="card-header flex-row-reverse">
+                                    <div class="card-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </div>
+                                    <h3 class="card-title">Casco em fibra AIM+</h3>
+                                </div>
+                                <div class="card-content">
+                                    <p>Tecnologia exclusiva Shoei com seis camadas de fibras orgânicas e multicompostas
+                                        para máxima absorção de impactos com peso reduzido e rigidez estrutural
+                                        incomparável.</p>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="accordion-card ml-auto" data-feature="viseira">
+                                <div class="card-header flex-row-reverse">
+                                    <div class="card-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </div>
+                                    <h3 class="card-title">Viseira CWR-F2R ampla</h3>
+                                </div>
+                                <div class="card-content">
+                                    <p>Desenvolvida para competições de elite, oferece visão periférica extrema e
+                                        proteção UV 99%. Sistema de trava dupla garante segurança absoluta em
+                                        velocidades acima de 300km/h.</p>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="accordion-card ml-auto" data-feature="vent">
+                                <div class="card-header flex-row-reverse">
+                                    <div class="card-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </div>
+                                    <h3 class="card-title">Ventilação e Estabilidade</h3>
+                                </div>
+                                <div class="card-content">
+                                    <p>Encaixe para Pinlock de série e sistema de ventilação de alto fluxo testado em
+                                        túnel de vento, garantindo estabilidade aerodinâmica e resfriamento interno
+                                        constante em condições extremas.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilots Showcase Section -->
+        <section
+            class="sm:py-24 bg-center bg-cover pt-24 pb-24 relative z-20 [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll"
+            style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a4780cd9-2a3d-4bdc-9e5f-85a097b3a8bf_3840w.webp'); mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0" id="particles-js"></div>
+            </div>
+
+            <div class="mx-auto max-w-7xl px-6 lg:px-10 relative z-10">
+                <div class="mb-12 text-center [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <p class="text-xs uppercase text-ds-text-secondary tracking-widest mb-2 font-tight font-medium">
+                        Pilotos</p>
+                    <h2 class="text-3xl sm:text-4xl text-ds-text-primary font-tight font-semibold tracking-tighter">
+                        Principais Pilotos do Shoei X-SPR</h2>
+                </div>
+
+                <div class="relative flex items-center justify-center py-12 sm:py-20 overflow-hidden"
+                    style="min-height: 450px;">
+                    <div class="container max-w-full flex justify-center items-center gap-6 px-4">
+
+                        <!-- Card 1: Marc Marquez -->
+                        <div class="group flex-shrink-0 w-[340px] h-[420px] rounded-3xl relative backdrop-blur transition-all duration-500 hover:scale-105 [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll"
+                            style="background: linear-gradient(rgba(255, 255, 255, 0.1), transparent); box-shadow: rgba(0, 0, 0, 0.1) 0px 25px 25px; transform: rotate(-10deg);">
+                            <div
+                                class="absolute inset-4 rounded-3xl bg-white shadow-2xl ring-1 ring-neutral-200 overflow-hidden">
+                                <div class="h-full flex flex-col relative overflow-hidden">
+                                    <img src="assets/marcMarquez.webp" alt="Marc Marquez"
+                                        class="absolute inset-0 w-full h-full object-cover object-top grayscale opacity-80 transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110">
+                                    <div
+                                        class="mt-auto p-4 relative z-10 bg-gradient-to-t from-black/80 to-transparent">
+                                        <div class="text-white font-tight font-bold text-lg">Marc Márquez</div>
+                                        <div class="text-white/70 text-xs font-tight">8x Campeão Mundial</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Diggia -->
+                        <div class="group flex-shrink-0 w-[340px] h-[420px] rounded-3xl relative backdrop-blur transition-all duration-500 hover:scale-105 z-10 [animation:fadeSlideIn_0.8s_ease-out_0.3s_both] animate-on-scroll"
+                            style="background: linear-gradient(rgba(255, 255, 255, 0.08), transparent); box-shadow: rgba(0, 0, 0, 0.1) 0px 25px 25px; transform: rotate(-6deg);">
+                            <div
+                                class="absolute inset-4 rounded-3xl bg-white shadow-xl ring-1 ring-neutral-200 overflow-hidden">
+                                <div class="h-full flex flex-col relative overflow-hidden">
+                                    <img src="assets/diggia.webp" alt="Fabio Di Giannantonio"
+                                        class="absolute inset-0 w-full h-full object-cover object-top grayscale opacity-80 transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110">
+                                    <div
+                                        class="mt-auto p-4 relative z-10 bg-gradient-to-t from-black/80 to-transparent">
+                                        <div class="text-white font-tight font-bold text-lg">Fabio Di Giannantonio</div>
+                                        <div class="text-white/70 text-xs font-tight">MotoGP Rider</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Alex Marquez -->
+                        <div class="group flex-shrink-0 w-[340px] h-[420px] rounded-3xl relative backdrop-blur transition-all duration-500 hover:scale-105 [animation:fadeSlideIn_0.8s_ease-out_0.5s_both] animate-on-scroll"
+                            style="background: linear-gradient(rgba(255, 255, 255, 0.06), transparent); box-shadow: rgba(0, 0, 0, 0.1) 0px 25px 25px; transform: rotate(4deg);">
+                            <div
+                                class="absolute inset-4 rounded-3xl bg-white shadow-lg ring-1 ring-neutral-200 overflow-hidden">
+                                <div class="h-full flex flex-col relative overflow-hidden">
+                                    <img src="assets/alexMarquez.webp" alt="Alex Marquez"
+                                        class="absolute inset-0 w-full h-full object-cover object-top grayscale opacity-80 transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110">
+                                    <div
+                                        class="mt-auto p-4 relative z-10 bg-gradient-to-t from-black/80 to-transparent">
+                                        <div class="text-white font-tight font-bold text-lg">Alex Márquez</div>
+                                        <div class="text-white/70 text-xs font-tight">2x Campeão Mundial</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buy / Add to Cart Section (Card Layout) -->
+        <section id="reserve"
+            class="relative w-full h-screen min-h-[700px] flex items-center justify-center bg-black overflow-hidden z-20 p-4 md:p-12">
+
+            <div
+                class="relative w-full h-full max-w-[1400px] max-h-[800px] bg-white rounded-[2rem] md:rounded-[3.5rem] shadow-[0_40px_100px_rgba(0,0,0,0.07)] overflow-hidden flex items-center justify-center [animation:fadeSlideIn_0.9s_ease-out_0.1s_both] animate-on-scroll">
+
+                <!-- Huge Background Text -->
+                <div
+                    class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+                    <h1 class="text-[22vw] md:text-[16vw] font-black font-tight text-gray-100 tracking-tighter leading-none whitespace-nowrap"
+                        style="font-family: 'Inter Tight', sans-serif;">
+                        X-S &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PRO
+                    </h1>
+                </div>
+
+                <!-- Centered GIF (The Helmet) -->
+                <div class="relative w-full max-w-[650px] aspect-square flex items-center justify-center mb-20 md:mb-0"
+                    style="mix-blend-mode: multiply;">
+                    <!-- The Video (Using WebM to control speed) -->
+                    <video id="helmetVideo" src="assets/capaceteGiro.webm" autoplay loop muted playsinline
+                        class="w-full h-full object-contain relative"></video>
+                    <script>
+                        const v = document.getElementById('helmetVideo');
+                        v.playbackRate = 0.75;
+                        v.addEventListener('timeupdate', function () {
+                            // Loops back to start when it reaches 90% of the total duration
+                            if (this.currentTime >= (this.duration * 0.94)) {
+                                this.currentTime = 0;
+                                this.play();
+                            }
+                        });
+                    </script>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div
+                    class="absolute bottom-12 left-0 w-full px-8 md:px-16 flex flex-col md:flex-row items-center justify-between gap-8 z-20">
+
+                    <!-- Price Info -->
+                    <div class="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-1/3">
+                        <div class="text-5xl md:text-6xl font-light font-tight tracking-tighter mb-2"
+                            style="color: #cc3b3b;">
+                            R$5.999<span class="text-2xl text-gray-400">.00</span>
+                        </div>
+                        <div
+                            class="text-[10px] text-gray-500 font-bold tracking-[0.2em] uppercase font-tight flex items-center justify-center md:justify-start gap-2">
+                            <span>Size: <span class="text-black">M/L/XL</span></span>
+                            <span class="text-gray-300">•</span>
+                            <span>FIM OFFICIAL</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-shrink-0 w-full md:w-1/3 flex justify-center">
+                        <button id="add-to-cart-btn" data-product="Shoei X-SPR Pro" data-price="5999"
+                            class="rt-button w-inline-block w-full md:w-auto">
+                            <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl"
+                                style="background-color: #000000; border: none;">
+                                <div class="rt-button-full-wrap">
+                                    <div class="w-layout-vflex rt-button-text-wrap">
+                                        <div class="rt-button-text rt-text-one" style="color: #ffffff;">Adicionar ao
+                                            Carrinho</div>
+                                        <div class="rt-button-text rt-text-two" style="color: #ffffff;">Adicionar ao
+                                            Carrinho</div>
+                                    </div>
+                                    <div class="w-layout-hflex rt-button-background-circle"
+                                        style="width: 0.5rem; height: 0.5rem; background-color: #ff4b4b;"></div>
+                                    <div class="rt-button-icon-block"></div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Right Elements (Aesthetic Navigation) -->
+                    <div class="hidden md:flex w-1/3 justify-end gap-4">
+                        <button
+                            class="w-14 h-14 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-black hover:border-black transition-all duration-300 hover:bg-black/5">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button
+                            class="w-14 h-14 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-black hover:border-black transition-all duration-300 hover:bg-black/5">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div> <!-- Fim do Global Wrapper -->
+
+    <!-- ===== CART DRAWER ===== -->
+    <div id="cart-overlay" class="fixed inset-0 z-[200] hidden">
+        <!-- Backdrop -->
+        <div id="cart-backdrop"
+            class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <!-- Panel -->
+        <aside id="cart-panel"
+            class="absolute right-0 top-0 h-full w-full sm:w-[420px] flex flex-col translate-x-full transition-transform duration-500"
+            style="background: rgba(10,10,10,0.97); border-left: 1px solid rgba(255,255,255,0.07);" role="dialog"
+            aria-modal="true" aria-label="Carrinho">
+
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 h-16"
+                style="border-bottom:1px solid rgba(255,255,255,0.06);">
+                <div class="flex items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ebebeb" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <h2 class="text-sm font-tight font-semibold text-[#ebebeb] uppercase tracking-[0.15em]">Seu Carrinho
+                    </h2>
+                </div>
+                <button id="cart-close"
+                    class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+                    style="border:1px solid rgba(255,255,255,0.08);" aria-label="Fechar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center gap-4 text-center px-8">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center"
+                    style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                </div>
+                <p class="text-[#ebebeb] font-tight text-sm font-semibold">Carrinho vazio</p>
+                <p class="text-[#666] text-xs font-tight">Adicione o capacete para começar.</p>
+            </div>
+
+            <!-- Items -->
+            <ul id="cart-items" class="flex-1 overflow-y-auto hidden divide-y"
+                style="divide-color:rgba(255,255,255,0.05);"></ul>
+
+            <!-- Footer -->
+            <div id="cart-footer" class="hidden flex-col gap-4 p-6"
+                style="border-top:1px solid rgba(255,255,255,0.07);">
+                <div class="flex items-center justify-between">
+                    <span class="text-[#aaa] text-sm font-tight">Subtotal</span>
+                    <span id="cart-subtotal" class="text-[#ebebeb] text-lg font-tight font-semibold">R$0</span>
+                </div>
+                <p class="text-[#555] text-xs font-tight">Frete e impostos calculados no checkout.</p>
+                <button id="cart-checkout"
+                    class="w-full h-12 rounded-2xl text-sm font-tight font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
+                    style="background: linear-gradient(135deg,#ff4b4b,#cc2222); box-shadow: 0 8px 32px rgba(255,75,75,0.25);">
+                    Finalizar Compra
+                </button>
+                <button id="cart-continue"
+                    class="w-full h-10 rounded-xl text-xs font-tight uppercase tracking-[0.15em] text-[#aaa] hover:text-[#ebebeb] transition-colors">
+                    Continuar Comprando
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Particle Canvas for Add-to-Cart burst -->
+    <canvas id="particle-canvas" class="fixed inset-0 z-[300] pointer-events-none" style="display:none;"></canvas>
+
+    <!-- Bibliotecas de Animação: GSAP + MotionPathPlugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- ParticlesJS Initialization ---
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 60, density: { enable: true, value_area: 800 } },
+                        color: { value: "#ffffff" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.3, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.2, width: 1 },
+                        move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
+                        modes: { grab: { distance: 200, line_linked: { opacity: 0.5 } }, push: { particles_nb: 3 } }
+                    },
+                    retina_detect: true
+                });
+            }
+
+            // --- Animações de Entrada (GSAP) Removidas para usar o sistema Nebula-style ---
+            // const tl = gsap.timeline();
+            // tl.fromTo(".video-container", ...);
+            // tl.fromTo([".hero-badge", ...], ...);
+
+            // --- Lógica de Sequência de Imagens (Canvas) de Ultra Alta Precisão ---
+            const canvas = document.getElementById("hero-canvas");
+            const context = canvas.getContext("2d");
+
+            const frameCount = 121;
+            // Formata o index com 5 zeros (ex: 00001.png, 00010.png)
+            const currentFrame = index => `assets/_MConverter.eu_videocap/${(index + 1).toString().padStart(5, '0')}.png`;
+
+            const images = [];
+            const canvasObj = { frame: 0 };
+            let scrollAnimation = null;
+
+            // Preload de todas as imagens para a memória (garante ausência de lag)
+            for (let i = 0; i < frameCount; i++) {
+                const img = new Image();
+                img.src = currentFrame(i);
+                images.push(img);
+            }
+
+            // Assim que a primeira imagem carrega, ajustamos o tamanho do canvas
+            images[0].onload = () => {
+                canvas.width = images[0].width;
+                canvas.height = images[0].height;
+                render();
+            };
+
+            // Função que desenha o frame atual no canvas
+            function render() {
+                const frameIndex = Math.round(canvasObj.frame);
+                // Verifica se a imagem já foi carregada antes de desenhar
+                if (images[frameIndex] && images[frameIndex].complete) {
+                    context.clearRect(0, 0, canvas.width, canvas.height);
+                    context.drawImage(images[frameIndex], 0, 0);
+                }
+            }
+
+            // ScrollTrigger vinculando o frame DIRETAMENTE ao scroll (Zero Lag)
+            ScrollTrigger.create({
+                trigger: ".hero-wrapper",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true, // true = 0 delay. Segue perfeitamente o dedo/mouse
+                onUpdate: (self) => {
+                    // Mapeia o progresso (0 a 1) diretamente para o número do frame
+                    canvasObj.frame = self.progress * (frameCount - 1);
+
+                    // Renderiza o frame immediately, sem interpolação de terceiros
+                    render();
+                }
+            });
+
+
+
+            // --- Lógica da Seção de Features (Pure Fade Style) ---
+            const accordionCards = document.querySelectorAll('.accordion-card');
+            const featureMedias = document.querySelectorAll('.feature-media');
+            const btnPrev = document.getElementById('prev-feature');
+            const btnNext = document.getElementById('next-feature');
+            let currentIndex = 0;
+
+            function updateFeature(index) {
+                if (index < 0) index = accordionCards.length - 1;
+                if (index >= accordionCards.length) index = 0;
+
+                currentIndex = index;
+                const card = accordionCards[currentIndex];
+
+                // Ativa o card (isso dispara o CSS transition do conteúdo)
+                accordionCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+
+                const feature = card.getAttribute('data-feature');
+                const targetMedia = document.getElementById(`media-${feature}`);
+
+                // Transição Pura de Fade + Leve Push/Pull Invertido + Escala Customizada
+                featureMedias.forEach((media) => {
+                    const isTarget = media === targetMedia;
+                    const isCasco = media.id === 'media-casco';
+                    const scaleFactor = isCasco ? 1.2 : 1;
+
+                    if (isTarget) {
+                        // O novo entra com um leve slide da ESQUERDA e escala alvo
+                        gsap.fromTo(media,
+                            { x: -40, opacity: 0, visibility: 'visible', scale: scaleFactor * 0.95 },
+                            {
+                                x: 0,
+                                opacity: 1,
+                                scale: scaleFactor,
+                                duration: 0.8,
+                                ease: "power2.out",
+                                onStart: () => {
+                                    if (media.tagName === 'VIDEO') media.play();
+                                }
+                            }
+                        );
+                    } else if (media.style.opacity > 0 || media.classList.contains('active')) {
+                        // O antigo sai mais rápido (0.4s) para a DIREITA
+                        gsap.to(media, {
+                            x: 60,
+                            opacity: 0,
+                            scale: scaleFactor * 0.95,
+                            duration: 0.4,
+                            ease: "power2.in",
+                            onComplete: () => {
+                                media.style.visibility = 'hidden';
+                                if (media.tagName === 'VIDEO') media.pause();
+                            }
+                        });
+                        media.classList.remove('active');
+                    }
+                });
+            }
+
+            // Click nos cards
+            accordionCards.forEach((card, index) => {
+                card.addEventListener('click', () => updateFeature(index));
+            });
+
+            // Click nas setas
+            btnPrev.addEventListener('click', () => updateFeature(currentIndex - 1));
+            btnNext.addEventListener('click', () => updateFeature(currentIndex + 1));
+        });
+    </script>
+
+    <!-- ===== CART SYSTEM ===== -->
+    <script>
+        (function () {
+            // --- State ---
+            const cart = new Map(); // product -> { price, qty }
+
+            // --- DOM refs ---
+            const cartBtn = document.getElementById('cart-btn');
+            const cartCount = document.getElementById('cart-count');
+            const cartIcon = document.getElementById('cart-icon');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartBackdrop = document.getElementById('cart-backdrop');
+            const cartPanel = document.getElementById('cart-panel');
+            const cartClose = document.getElementById('cart-close');
+            const cartContinue = document.getElementById('cart-continue');
+            const cartEmpty = document.getElementById('cart-empty');
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartFooter = document.getElementById('cart-footer');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const addBtn = document.getElementById('add-to-cart-btn');
+            const pCanvas = document.getElementById('particle-canvas');
+            const pCtx = pCanvas ? pCanvas.getContext('2d') : null;
+
+            // --- Open / Close ---
+            function openCart() {
+                cartOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                requestAnimationFrame(() => {
+                    cartBackdrop.style.opacity = '1';
+                    cartPanel.style.transform = 'translateX(0)';
+                });
+            }
+            function closeCart() {
+                cartBackdrop.style.opacity = '0';
+                cartPanel.style.transform = 'translateX(100%)';
+                document.body.style.overflow = '';
+                setTimeout(() => cartOverlay.classList.add('hidden'), 500);
+            }
+
+            cartBtn?.addEventListener('click', openCart);
+            cartClose?.addEventListener('click', closeCart);
+            cartContinue?.addEventListener('click', closeCart);
+            cartBackdrop?.addEventListener('click', closeCart);
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+            // --- Count badge ---
+            function updateCount() {
+                const total = [...cart.values()].reduce((s, v) => s + v.qty, 0);
+                cartCount.textContent = total;
+                if (total > 0) {
+                    cartCount.style.transform = 'scale(1)';
+                } else {
+                    cartCount.style.transform = 'scale(0)';
+                }
+                // Shake the icon
+                cartIcon.classList.remove('cart-shake');
+                void cartIcon.offsetWidth;
+                cartIcon.classList.add('cart-shake');
+            }
+
+            // --- Render items ---
+            function renderCart() {
+                const entries = [...cart.entries()];
+                const subtotal = entries.reduce((s, [, v]) => s + v.price * v.qty, 0);
+                cartSubtotal.textContent = 'R$' + subtotal.toLocaleString('pt-BR');
+
+                if (entries.length === 0) {
+                    cartEmpty.classList.remove('hidden');
+                    cartItemsEl.classList.add('hidden');
+                    cartFooter.classList.remove('is-visible');
+                    cartItemsEl.innerHTML = '';
+                    return;
+                }
+                cartEmpty.classList.add('hidden');
+                cartItemsEl.classList.remove('hidden');
+                cartFooter.classList.add('is-visible');
+
+                cartItemsEl.innerHTML = '';
+                entries.forEach(([name, { price, qty, size = 'M' }], i) => {
+                    const li = document.createElement('li');
+                    li.className = 'cart-item-enter flex items-center gap-4 p-5';
+                    li.style.animationDelay = (i * 0.06) + 's';
+                    li.style.borderBottom = 'none';
+                    if (i < entries.length - 1) li.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+                    li.innerHTML = `
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,75,75,0.08);border:1px solid rgba(255,75,75,0.15);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4b4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 8v4l3 3"/></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[#ebebeb] text-sm font-tight font-semibold truncate">${name}</p>
+                        <p class="text-[#666] text-xs font-tight mt-0.5">R$${price.toLocaleString('pt-BR')} &nbsp;·&nbsp; MotoGP Edition</p>
+                        <div class="flex items-center gap-3 mt-3">
+                            <!-- Qty -->
+                            <div class="flex items-center gap-2">
+                                <button class="qty-btn w-7 h-7 rounded-lg flex items-center justify-center text-[#aaa] hover:text-white hover:bg-white/10 transition-all text-lg leading-none" data-action="dec" data-name="${name}" style="border:1px solid rgba(255,255,255,0.08);">−</button>
+                                <span class="text-[#ebebeb] text-sm font-tight w-5 text-center">${qty}</span>
+                                <button class="qty-btn w-7 h-7 rounded-lg flex items-center justify-center text-[#aaa] hover:text-white hover:bg-white/10 transition-all text-lg leading-none" data-action="inc" data-name="${name}" style="border:1px solid rgba(255,255,255,0.08);">+</button>
+                            </div>
+                            
+                            <div class="w-px h-4 bg-white/10"></div>
+
+                            <!-- Size Accordion Trigger -->
+                            <div class="size-accordion-container">
+                                <button class="size-trigger-btn flex items-center gap-1.5 px-2.5 h-6 rounded-md bg-white/5 border border-white/10 text-[9px] font-bold text-[#888] hover:text-white transition-all" data-name="${name}">
+                                    TAM: <span class="text-[#ff4b4b]">${size}</span>
+                                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 trigger-chevron"><path d="m6 9 6 6 6-6"/></svg>
+                                </button>
+                            </div>
+
+                            <button class="qty-btn ml-auto w-7 h-7 rounded-lg flex items-center justify-center text-[#ff4b4b]/60 hover:text-[#ff4b4b] hover:bg-[#ff4b4b]/10 transition-all" data-action="remove" data-name="${name}" style="border:1px solid rgba(255,75,75,0.15);">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Size Options (Accordion Down) -->
+                        <div class="size-options-wrapper overflow-hidden transition-all duration-500 ease-out" style="max-height: 0; opacity: 0;">
+                            <div class="flex items-center gap-2 pt-3">
+                                <span class="text-[9px] text-[#555] uppercase font-bold tracking-wider">Escolha:</span>
+                                ${['M', 'L', 'XL'].map(s => `
+                                    <button class="size-toggle-btn px-3 h-6 rounded-md text-[9px] font-bold tracking-tighter transition-all border ${size === s ? 'bg-[#ff4b4b] border-[#ff4b4b] text-white' : 'bg-transparent border-white/10 text-[#555] hover:text-[#888] hover:border-white/20'}" data-size="${s}" data-name="${name}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-[#ebebeb] text-sm font-tight font-semibold">R$${(price * qty).toLocaleString('pt-BR')}</div>
+                `;
+                    cartItemsEl.appendChild(li);
+                });
+
+                cartItemsEl.querySelectorAll('.qty-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const nm = btn.dataset.name;
+                        const action = btn.dataset.action;
+                        const item = cart.get(nm);
+                        if (!item) return;
+                        if (action === 'inc') item.qty++;
+                        else if (action === 'dec') { item.qty--; if (item.qty <= 0) cart.delete(nm); }
+                        else if (action === 'remove') cart.delete(nm);
+                        updateCount(); renderCart();
+                    });
+                });
+
+                cartItemsEl.querySelectorAll('.size-trigger-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const li = btn.closest('li');
+                        const wrapper = li.querySelector('.size-options-wrapper');
+                        const chevron = btn.querySelector('.trigger-chevron');
+                        const isExpanded = wrapper.style.maxHeight !== '0px';
+                        
+                        if (isExpanded) {
+                            wrapper.style.maxHeight = '0px';
+                            wrapper.style.opacity = '0';
+                            chevron.style.transform = 'rotate(0deg)';
+                        } else {
+                            wrapper.style.maxHeight = '50px';
+                            wrapper.style.opacity = '1';
+                            chevron.style.transform = 'rotate(180deg)';
+                        }
+                    });
+                });
+
+                cartItemsEl.querySelectorAll('.size-toggle-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const nm = btn.dataset.name;
+                        const size = btn.dataset.size;
+                        const item = cart.get(nm);
+                        if (item) {
+                            item.size = size;
+                            renderCart();
+                        }
+                    });
+                });
+            }
+
+            // --- Particle burst ---
+            function burstParticles(x, y) {
+                if (!pCtx) return;
+                pCanvas.style.display = 'block';
+                pCanvas.width = window.innerWidth;
+                pCanvas.height = window.innerHeight;
+                const particles = Array.from({ length: 28 }, () => ({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.7) * 10,
+                    r: Math.random() * 5 + 2,
+                    alpha: 1,
+                    color: Math.random() < 0.5 ? '#ff4b4b' : '#ffffff'
+                }));
+                let raf;
+                function draw() {
+                    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+                    let alive = false;
+                    particles.forEach(p => {
+                        p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.025;
+                        if (p.alpha > 0) {
+                            alive = true;
+                            pCtx.globalAlpha = p.alpha;
+                            pCtx.fillStyle = p.color;
+                            pCtx.beginPath();
+                            pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            pCtx.fill();
+                        }
+                    });
+                    pCtx.globalAlpha = 1;
+                    if (alive) raf = requestAnimationFrame(draw);
+                    else { pCanvas.style.display = 'none'; }
+                }
+                draw();
+            }
+
+            // --- Add to cart handler ---
+            addBtn?.addEventListener('click', function (e) {
+                const rect = addBtn.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                burstParticles(cx, cy);
+
+                const name = addBtn.dataset.product;
+                const price = parseInt(addBtn.dataset.price, 10);
+                const existing = cart.get(name);
+                if (existing) existing.qty++;
+                else cart.set(name, { price, qty: 1, size: 'M' });
+                updateCount();
+                renderCart();
+                setTimeout(() => openCart(), 300);
+            });
+
+        })();
+    </script>
+    <!-- Scripts -->
+    <script src="assets/renok.webflow.io/assets/jquery-3_3df339dff0ee.js" type="text/javascript"></script>
+    <script src="assets/renok.webflow.io/assets/webflow_c49af6bd7cca.js" type="text/javascript"></script>
+    <script src="assets/renok.webflow.io/assets/webflow_19829a3a365a.js" type="text/javascript"></script>
+    <script src="assets/renok.webflow.io/assets/webflow_2f13b1d0433e.js" type="text/javascript"></script>
+
+</body>
+
+</html>

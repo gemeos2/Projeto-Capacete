@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-wf-domain="renok.webflow.io" data-wf-page="698421359bbd4ad2d6ec9fdd" class="w-mod-js w-mod-ix">
+<head>
+    <meta charset="utf-8">
+    <title>Creative Design System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Renok Webflow CSS -->
+    <link href="renok.webflow.io/assets/renok_42a779c231a7.css" rel="stylesheet" type="text/css"/>
+    <link href="renok.webflow.io/assets/css_b9c4f7d9133e.css" media="all" rel="stylesheet"/>
+    
+    <!-- Aluro Webflow CSS for additional inspiration -->
+    <link href="aluro.webflow.io/assets/aluro_d0e52ff5d238.css" rel="stylesheet" type="text/css"/>
+    <link href="aluro.webflow.io/assets/css_a6a54717f258.css" media="all" rel="stylesheet"/>
+
+    <script src="renok.webflow.io/assets/webfont_3a3adf980c7d.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        WebFont.load({  
+            google: {    
+                families: [
+                    "Instrument Serif:300,400,500,600,700",
+                    "Inter:300,400,500,600,700",
+                    "Inter Tight:300,400,500,600,700"
+                ]  
+            }
+        });
+    </script>
+
+    <style>
+        :root {
+            --ds-bg: rgb(37, 36, 35);
+            --ds-surface: rgba(255, 255, 255, 0.03);
+            --ds-surface-hover: rgba(255, 255, 255, 0.05);
+            --ds-border: rgba(255, 255, 255, 0.05);
+            --ds-text-primary: #ebebeb;
+            --ds-text-secondary: #aaa;
+            --ds-accent: #ff4b4b;
+        }
+
+        body {
+            background-color: var(--ds-bg);
+            color: var(--ds-text-primary);
+            overflow-x: hidden;
+            font-family: 'Inter Tight', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--ds-bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        .ds-navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--ds-border);
+        }
+
+        .ds-nav-links { display: flex; gap: 2rem; }
+        .ds-nav-link { 
+            color: var(--ds-text-secondary); 
+            text-decoration: none; 
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+        }
+        .ds-nav-link:hover { color: var(--ds-text-primary); }
+
+        .ds-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 8rem 0 4rem;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .ds-hero-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ds-hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .ds-hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--ds-border);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(4px);
+        }
+
+        .ds-section {
+            padding: 8rem 2rem;
+            border-top: 1px solid var(--ds-border);
+            position: relative;
+        }
+
+        .ds-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ds-section-header {
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .ds-section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ds-section-number {
+            font-family: 'Inter Tight', sans-serif;
+            font-size: 1.2rem;
+            color: var(--ds-text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .ds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .ds-card {
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ds-card:hover {
+            transform: translateY(-5px);
+            background: var(--ds-surface-hover);
+        }
+
+        .ds-color-swatch {
+            height: 120px;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--ds-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ds-color-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-family: 'Inter Tight', sans-serif;
+        }
+
+        .ds-type-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--ds-border);
+        }
+
+        .ds-type-label {
+            min-width: 120px;
+            font-size: 0.9rem;
+            color: var(--ds-text-secondary);
+        }
+
+        .ds-type-sample {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ds-component-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            padding: 3rem;
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ds-icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ds-icon-box {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ds-icon-box:hover {
+            background: rgba(255,255,255,0.05);
+            transform: scale(1.05);
+        }
+
+        .ds-icon-box img {
+            width: 24px;
+            height: 24px;
+            filter: invert(1);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .ds-icon-box:hover img {
+            opacity: 1;
+        }
+
+        /* Abstract Shape */
+        .ds-abstract-shape {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            animation: float 20s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 50px) rotate(180deg); }
+        }
+
+        /* Renok Line Animation */
+        .rt-bg-line-animation {
+            pointer-events: none;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0%;
+            padding: 0 5%;
+        }
+
+        .rt-bg-line-animation-line-wrap {
+            height: 100%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rt-bg-line-animation-line {
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5), transparent);
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            will-change: transform;
+            animation: pingo-fall 4s linear infinite;
+        }
+
+        .rt-bg-line-animation-line.rt-second {
+            top: -100%;
+        }
+
+        .rt-bg-line-animation-line.rt-two {
+            animation-direction: reverse;
+            animation-duration: 6s;
+        }
+
+        @keyframes pingo-fall {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100%); }
+        }
+
+    </style>
+</head>
+<body style="scroll-behavior: auto;">
+
+    <!-- Navigation -->
+    <nav class="ds-navbar" data-w-id="nav-anim" style="opacity: 0; transform: translateY(-20px);">
+        <div class="rt-text-style-h4" style="font-family: 'Instrument Serif', serif;">System.</div>
+        <div class="ds-nav-links">
+            <a href="#typography" class="ds-nav-link">Typography</a>
+            <a href="#colors" class="ds-nav-link">Colors</a>
+            <a href="#components" class="ds-nav-link">Components</a>
+            <a href="#icons" class="ds-nav-link">Icons</a>
+        </div>
+        <a class="rt-button w-inline-block" href="#">
+            <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl" style="border-color: rgba(255, 255, 255, 0.2);">
+                <div class="rt-button-full-wrap">
+                    <div class="w-layout-vflex rt-button-text-wrap">
+                        <div class="rt-button-text rt-text-one">Download</div>
+                        <div class="rt-button-text rt-text-two">Download</div>
+                    </div>
+                    <div class="w-layout-hflex rt-button-background-circle" style="background-color: #ff4b4b;"></div>
+                    <div class="w-layout-hflex rt-button-icon-block"></div>
+                </div>
+            </div>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="ds-hero rt-background-black rt-overflow-hidden">
+        
+        <!-- Renok Style Background Lines -->
+        <div class="w-layout-hflex rt-bg-line-animation" data-w-id="6160e2e1-8c50-c720-b2a9-2ea868af10dc">
+            <div class="w-layout-vflex rt-bg-line-animation-line-wrap rt-position-relative rt-overflow-hidden">
+                <div class="rt-bg-line-animation-line"></div>
+                <div class="rt-bg-line-animation-line rt-second"></div>
+            </div>
+            <div class="w-layout-vflex rt-bg-line-animation-line-wrap rt-position-relative rt-overflow-hidden">
+                <div class="rt-bg-line-animation-line rt-two"></div>
+                <div class="rt-bg-line-animation-line rt-two rt-second"></div>
+            </div>
+            <div class="w-layout-vflex rt-bg-line-animation-line-wrap rt-position-relative rt-overflow-hidden">
+                <div class="rt-bg-line-animation-line"></div>
+                <div class="rt-bg-line-animation-line rt-second"></div>
+            </div>
+        </div>
+
+        <div class="ds-hero-glow"></div>
+        <div class="ds-abstract-shape" style="top: 20%; left: 10%; width: 400px; height: 400px;"></div>
+        <div class="ds-abstract-shape" style="bottom: 10%; right: 10%; width: 500px; height: 500px; animation-delay: -5s;"></div>
+        
+        <div class="ds-container">
+            <div class="ds-hero-content">
+                <div class="ds-hero-badge" data-w-id="hero-badge" style="opacity: 0; transform: translateY(20px);">Version 1.0</div>
+                <h1 class="rt-gap-off" data-w-id="a1f9c987-932d-8e7c-9058-274d3fc5dd13" style="font-size: 7rem; letter-spacing: -0.02em; line-height: 1; margin-bottom: 2rem;">
+                    Creative <br/>
+                    <span class="rt-italic-text rt-change" style="color: rgba(255,255,255,0.5);">/Design</span> System
+                </h1>
+                <div class="rt-overflow-hidden">
+                    <p class="rt-gap-off" data-w-id="a1f9c987-932d-8e7c-9058-274d3fc5dd1a" style="font-size: 1.25rem; color: var(--ds-text-secondary); max-width: 600px; margin: 0 0 3rem;">
+                        A comprehensive UI kit blending precision engineering with artistic fluidity. Built for out-of-the-box digital experiences.
+                    </p>
+                </div>
+                
+                <div class="rt-overflow-hidden" style="display: flex; justify-content: flex-start; gap: 1rem;">
+                    <div data-w-id="a1f9c987-932d-8e7c-9058-274d3fc5dd1d">
+                        <a class="rt-button w-inline-block" data-w-id="b7e6a725-2d09-ca71-7272-e3e68f269c32" href="#typography">
+                            <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl" style="border-color: rgba(255, 255, 255, 0);">
+                                <div class="rt-button-full-wrap">
+                                    <div class="w-layout-vflex rt-button-text-wrap">
+                                        <div class="rt-button-text rt-text-one">Explore System</div>
+                                        <div class="rt-button-text rt-text-two">Explore System</div>
+                                    </div>
+                                    <div class="w-layout-hflex rt-button-background-circle" style="width: 0.5rem; height: 0.5rem; background-color: #ff4b4b;"></div>
+                                    <div class="w-layout-hflex rt-button-icon-block"></div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div data-w-id="hero-btn-2" style="opacity: 0; transform: translateY(100%);">
+                        <a class="rt-button w-inline-block" href="#components">
+                            <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl" style="background: transparent; border-color: rgba(255, 255, 255, 0.2);">
+                                <div class="rt-button-full-wrap">
+                                    <div class="w-layout-vflex rt-button-text-wrap">
+                                        <div class="rt-button-text rt-text-one">View Components</div>
+                                        <div class="rt-button-text rt-text-two">View Components</div>
+                                    </div>
+                                    <div class="w-layout-hflex rt-button-background-circle" style="background: rgba(255,255,255,0.1);"></div>
+                                    <div class="w-layout-hflex rt-button-icon-block"></div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography Section -->
+    <section id="typography" class="ds-section">
+        <div class="ds-container">
+            <div class="ds-section-header">
+                <div>
+                    <div class="ds-section-number">01</div>
+                    <h2 class="ds-section-title">Typography <span class="rt-italic-text" style="color: var(--ds-text-secondary); font-size: 0.7em;">/Scale</span></h2>
+                </div>
+                <div class="rt-text-color-light-gray" style="max-width: 300px; text-align: right;">
+                    A blend of expressive serifs and highly legible grotesques.
+                </div>
+            </div>
+
+            <div class="ds-card" style="margin-bottom: 2rem;">
+                <div class="ds-type-row" style="padding-top: 0;">
+                    <div class="ds-type-label">Heading 1</div>
+                    <div class="ds-type-sample">
+                        <h1 style="font-family: 'Instrument Serif', serif; font-size: 5rem; font-weight: 400; margin: 0; line-height: 1;">Instrument Serif</h1>
+                        <div style="font-size: 0.8rem; color: var(--ds-text-secondary); margin-top: 0.5rem; font-family: 'Inter Tight', sans-serif;">Instrument Serif / Regular / 5rem (80px) / 100% LH</div>
+                    </div>
+                </div>
+                
+                <div class="ds-type-row">
+                    <div class="ds-type-label">Heading 2</div>
+                    <div class="ds-type-sample">
+                        <h2 style="font-family: 'Instrument Serif', serif; font-size: 3.5rem; font-weight: 400; margin: 0; line-height: 1.1;">Expressive Design</h2>
+                        <div style="font-size: 0.8rem; color: var(--ds-text-secondary); margin-top: 0.5rem; font-family: 'Inter Tight', sans-serif;">Instrument Serif / Regular / 3.5rem (56px) / 110% LH</div>
+                    </div>
+                </div>
+
+                <div class="ds-type-row">
+                    <div class="ds-type-label">Heading 3</div>
+                    <div class="ds-type-sample">
+                        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 2.5rem; font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1.2;">Functional Hierarchy</h3>
+                        <div style="font-size: 0.8rem; color: var(--ds-text-secondary); margin-top: 0.5rem; font-family: 'Inter Tight', sans-serif;">Inter Tight / Medium / 2.5rem (40px) / -2% LS</div>
+                    </div>
+                </div>
+
+                <div class="ds-type-row">
+                    <div class="ds-type-label">Heading 4</div>
+                    <div class="ds-type-sample">
+                        <h4 style="font-family: 'Inter Tight', sans-serif; font-size: 1.5rem; font-weight: 500; margin: 0; line-height: 1.3;">Component Titles</h4>
+                        <div style="font-size: 0.8rem; color: var(--ds-text-secondary); margin-top: 0.5rem; font-family: 'Inter Tight', sans-serif;">Inter Tight / Medium / 1.5rem (24px)</div>
+                    </div>
+                </div>
+
+                <div class="ds-type-row">
+                    <div class="ds-type-label">Body Large</div>
+                    <div class="ds-type-sample">
+                        <p style="font-family: 'Inter Tight', sans-serif; font-size: 1.125rem; font-weight: 400; color: var(--ds-text-secondary); margin: 0; line-height: 1.6; max-width: 600px;">
+                            Body text is optimized for readability. We use Inter Tight for its elegant proportions and neutral characteristics, allowing the display fonts to shine.
+                        </p>
+                        <div style="font-size: 0.8rem; color: var(--ds-text-secondary); margin-top: 0.5rem; font-family: 'Inter Tight', sans-serif;">Inter Tight / Regular / 1.125rem (18px) / 160% LH</div>
+                    </div>
+                </div>
+
+                <div class="ds-type-row" style="border-bottom: none; padding-bottom: 0;">
+                    <div class="ds-type-label">Caption / Label</div>
+                    <div class="ds-type-sample">
+                        <div style="font-family: 'Inter Tight', sans-serif; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin: 0;">
+                            Metadata & Utility Labels
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--ds-text-secondary); margin-top: 0.5rem; font-family: 'Inter Tight', sans-serif;">Inter Tight / SemiBold / 0.75rem (12px) / Uppercase / 10% LS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colors Section -->
+    <section id="colors" class="ds-section">
+        <div class="ds-container">
+            <div class="ds-section-header">
+                <div>
+                    <div class="ds-section-number">02</div>
+                    <h2 class="ds-section-title">Color <span class="rt-italic-text" style="color: var(--ds-text-secondary); font-size: 0.7em;">/Palette</span></h2>
+                </div>
+            </div>
+
+            <div class="ds-grid">
+                <!-- Primary / Core -->
+                <div class="ds-card">
+                    <div class="rt-text-style-h6" style="margin-bottom: 1.5rem;">Core Palette</div>
+                    <div class="ds-color-swatch" style="background: #ff4b4b;"></div>
+                    <div class="ds-color-info">
+                        <span>Primary / Action</span>
+                        <span style="color: var(--ds-text-secondary);">#FF4B4B</span>
+                    </div>
+                    
+                    <div class="ds-color-swatch" style="background: #2cc9ff; margin-top: 1.5rem;"></div>
+                    <div class="ds-color-info">
+                        <span>Secondary / Cyan</span>
+                        <span style="color: var(--ds-text-secondary);">#2CC9FF</span>
+                    </div>
+
+                    <div class="ds-color-swatch" style="background: #a2db3c; margin-top: 1.5rem;"></div>
+                    <div class="ds-color-info">
+                        <span>Success / Green</span>
+                        <span style="color: var(--ds-text-secondary);">#A2DB3C</span>
+                    </div>
+                </div>
+
+                <!-- Surface Colors -->
+                <div class="ds-card">
+                    <div class="rt-text-style-h6" style="margin-bottom: 1.5rem;">Surface & Background</div>
+                    <div class="ds-color-swatch" style="background: rgb(37, 36, 35);"></div>
+                    <div class="ds-color-info">
+                        <span>Background Main</span>
+                        <span style="color: var(--ds-text-secondary);">RGB(37, 36, 35)</span>
+                    </div>
+                    
+                    <div class="ds-color-swatch" style="background: rgba(255, 255, 255, 0.03); margin-top: 1.5rem;"></div>
+                    <div class="ds-color-info">
+                        <span>Surface Level 1</span>
+                        <span style="color: var(--ds-text-secondary);">RGBA(255, 255, 255, 0.03)</span>
+                    </div>
+
+                    <div class="ds-color-swatch" style="background: rgba(255, 255, 255, 0.05); margin-top: 1.5rem;"></div>
+                    <div class="ds-color-info">
+                        <span>Surface Level 2</span>
+                        <span style="color: var(--ds-text-secondary);">RGBA(255, 255, 255, 0.05)</span>
+                    </div>
+                </div>
+
+                <!-- Text Colors -->
+                <div class="ds-card">
+                    <div class="rt-text-style-h6" style="margin-bottom: 1.5rem;">Typography Colors</div>
+                    <div class="ds-color-swatch" style="background: #ebebeb; border: 1px solid rgba(255,255,255,0.2);"></div>
+                    <div class="ds-color-info">
+                        <span>Text Primary</span>
+                        <span style="color: var(--ds-text-secondary);">#EBEBEB</span>
+                    </div>
+                    
+                    <div class="ds-color-swatch" style="background: #aaa; margin-top: 1.5rem;"></div>
+                    <div class="ds-color-info">
+                        <span>Text Secondary</span>
+                        <span style="color: var(--ds-text-secondary);">#AAAAAA</span>
+                    </div>
+
+                    <div class="ds-color-swatch" style="background: #666666; margin-top: 1.5rem;"></div>
+                    <div class="ds-color-info">
+                        <span>Text Tertiary</span>
+                        <span style="color: var(--ds-text-secondary);">#666666</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Section -->
+    <section id="components" class="ds-section">
+        <div class="ds-container">
+            <div class="ds-section-header">
+                <div>
+                    <div class="ds-section-number">03</div>
+                    <h2 class="ds-section-title">UI <span class="rt-italic-text" style="color: var(--ds-text-secondary); font-size: 0.7em;">/Components</span></h2>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="rt-text-style-h4" style="margin-bottom: 1.5rem; font-family: 'Inter Tight', sans-serif;">Buttons & Interactions</div>
+            <div class="ds-component-showcase">
+                <!-- Primary Button -->
+                <a class="rt-button w-inline-block" data-w-id="b7e6a725-2d09-ca71-7272-e3e68f269c32" href="#">
+                    <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl" style="border-color: rgba(255, 255, 255, 0);">
+                        <div class="rt-button-full-wrap">
+                            <div class="w-layout-vflex rt-button-text-wrap">
+                                <div class="rt-button-text rt-text-one">Primary Action</div>
+                                <div class="rt-button-text rt-text-two">Primary Action</div>
+                            </div>
+                            <div class="w-layout-hflex rt-button-background-circle" style="width: 0.5rem; height: 0.5rem; background-color: #ff4b4b;"></div>
+                            <div class="w-layout-hflex rt-button-icon-block"></div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Secondary Button (Outlined/Ghost) -->
+                <a class="rt-button w-inline-block" href="#">
+                    <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden rt-radius-xl" style="background: transparent; border-color: rgba(255, 255, 255, 0.2);">
+                        <div class="rt-button-full-wrap">
+                            <div class="w-layout-vflex rt-button-text-wrap">
+                                <div class="rt-button-text rt-text-one">Secondary Action</div>
+                                <div class="rt-button-text rt-text-two">Secondary Action</div>
+                            </div>
+                            <div class="w-layout-hflex rt-button-background-circle" style="background: rgba(255,255,255,0.1);"></div>
+                            <div class="w-layout-hflex rt-button-icon-block"></div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Icon Button -->
+                <a class="rt-button w-inline-block" href="#" style="border-radius: 50%; padding: 0;">
+                    <div class="w-layout-hflex rt-button-wrap rt-overflow-hidden" style="width: 60px; height: 60px; border-radius: 50%; border-color: rgba(255, 255, 255, 0);">
+                        <div class="rt-button-full-wrap" style="padding: 0; display: flex; align-items: center; justify-content: center;">
+                            <div class="w-layout-hflex rt-button-background-circle" style="width: 0.5rem; height: 0.5rem; background-color: #ff4b4b;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #000;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Cards -->
+            <div class="rt-text-style-h4" style="margin-bottom: 1.5rem; font-family: 'Inter Tight', sans-serif;">Cards & Containers</div>
+            <div class="ds-grid">
+                <!-- Service Card -->
+                <a class="rt-insights-item-wrapper w-inline-block ds-card" href="#" style="padding: 0; background: transparent; border: none; border-top: 1px solid var(--ds-border); border-radius: 0;">
+                    <div class="rt-insights-item-inner" style="padding: 2rem 0;">
+                        <div class="w-layout-hflex rt-insights-item">
+                            <div class="w-layout-hflex rt-insights-item-left">
+                                <div class="rt-text-color-white" style="font-family: 'Inter Tight', sans-serif; font-size: 0.8rem; color: #ff4b4b;">01</div>
+                                <div class="rt-insights-text">
+                                    <div class="rt-text-color-white" style="opacity: 0.6;">Interactive elements crafted with GSAP and Webflow IX2.</div>
+                                </div>
+                            </div>
+                            <div class="w-layout-hflex rt-insights-item-right">
+                                <div class="rt-text-style-h2 rt-text-color-white" style="font-family: 'Instrument Serif', serif; font-size: 3rem;">Interaction</div>
+                                <div class="rt-insight-arrow-warpper" style="filter: invert(1);">
+                                    <img alt="Arrow" loading="lazy" src="renok.webflow.io/assets/6984882f1c5830dd993f1338_home-_4ab596809567.svg"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Testimonial / Review Card -->
+                <div class="rt-testimonial-card ds-card" style="background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05);">
+                    <div>
+                        <p style="font-size: 1.1rem; line-height: 1.6; color: var(--ds-text-secondary);">"The design system provided extreme flexibility. The components snap together perfectly, and the entrance animations give it that premium feel out of the box."</p>
+                    </div>
+                    <div class="w-layout-vflex rt-testimonial-card-line-wrapper">
+                        <div class="rt-testimonial-card-line" style="background: rgba(255,255,255,0.1);"></div>
+                    </div>
+                    <div class="w-layout-hflex rt-testimonial-card-bottom">
+                        <div class="w-layout-hflex rt-testimonial-card-details">
+                            <div class="rt-testimonial-card-details-image" style="background: #333; width: 50px; height: 50px; border-radius: 50%;"></div>
+                            <div class="w-layout-vflex rt-testimonial-card-details-inner">
+                                <div class="w-layout-hflex rt-testimonial-card-details-name">
+                                    <div class="rt-text-style-h4 rt-responsive-text-change" style="color: #fff; font-size: 1rem;">Jane Doe</div>
+                                </div>
+                                <div><div class="rt-text-color-light-gray" style="font-size: 0.8rem;">Lead Designer</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat Card -->
+                <div class="ds-card" style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="rt-counter-box" style="margin-bottom: 1rem;">
+                        <div class="rt-medium-text rt-text-color-white" style="font-size: 4rem; font-family: 'Instrument Serif', serif; line-height: 1;">98<span style="font-size: 2rem;">%</span></div>
+                    </div>
+                    <div class="rt-text-style-h4" style="font-size: 1.2rem; margin-bottom: 0.5rem;">Performance Score</div>
+                    <div style="color: var(--ds-text-secondary); font-size: 0.9rem;">Lighthouse speed index for Webflow.</div>
+                </div>
+            </div>
+
+            <!-- Input & Form Elements -->
+            <div class="rt-text-style-h4" style="margin: 3rem 0 1.5rem; font-family: 'Inter Tight', sans-serif;">Form Elements</div>
+            <div class="ds-component-showcase" style="background: transparent; border: none; padding: 0;">
+                <form style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-family: 'Inter Tight', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ds-text-secondary);">Email Address</label>
+                        <input type="email" placeholder="hello@creative.co" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--ds-border); border-radius: 0.5rem; padding: 1rem 1.5rem; color: #fff; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.3s ease;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-family: 'Inter Tight', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ds-text-secondary);">Message</label>
+                        <textarea placeholder="Tell us about your project..." rows="4" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--ds-border); border-radius: 0.5rem; padding: 1rem 1.5rem; color: #fff; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.3s ease; resize: vertical;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Icons & Badges -->
+    <section id="icons" class="ds-section">
+        <div class="ds-container">
+            <div class="ds-section-header">
+                <div>
+                    <div class="ds-section-number">04</div>
+                    <h2 class="ds-section-title">Iconography <span class="rt-italic-text" style="color: var(--ds-text-secondary); font-size: 0.7em;">/Assets</span></h2>
+                </div>
+            </div>
+            
+            <div class="rt-text-style-h4" style="margin-bottom: 1.5rem; font-family: 'Inter Tight', sans-serif;">System Icons</div>
+            <div class="ds-icon-grid" style="margin-bottom: 4rem;">
+                <div class="ds-icon-box"><img src="renok.webflow.io/assets/6984882f1c5830dd993f1338_home-_4ab596809567.svg" alt="Arrow Right"></div>
+                <div class="ds-icon-box"><img src="renok.webflow.io/assets/698ead8686a8b49bb5f2a66c_servi_5ae701f4faf9.svg" alt="Arrow Up Right"></div>
+                <div class="ds-icon-box"><img src="renok.webflow.io/assets/69857da95026c8502d1393fc_prici_71eedd693319.svg" alt="Check"></div>
+                <div class="ds-icon-box"><img src="renok.webflow.io/assets/698571e230df01528f11a20f_Verto_010a5c547122.svg" alt="Social"></div>
+                <div class="ds-icon-box"><img src="renok.webflow.io/assets/698571e230df01528f11a210_Verto_deded9428b1f.svg" alt="Social"></div>
+                <div class="ds-icon-box"><img src="renok.webflow.io/assets/698571e230df01528f11a212_Verto_2a32ad715fe5.svg" alt="Social"></div>
+            </div>
+
+            <div class="rt-text-style-h4" style="margin-bottom: 1.5rem; font-family: 'Inter Tight', sans-serif;">Badges & Tags</div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div class="ds-hero-badge" style="margin: 0;">Default Badge</div>
+                <div class="ds-hero-badge" style="margin: 0; background: #fff; color: #000; border-color: #fff;">Solid Badge</div>
+                <div class="ds-hero-badge" style="margin: 0; border-style: dashed;">Outline Tag</div>
+                <div class="ds-hero-badge" style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="width: 8px; height: 8px; background: #4CAF50; border-radius: 50%;"></div> Status Active
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 4rem 2rem; border-top: 1px solid var(--ds-border); text-align: center;">
+        <div class="ds-container">
+            <div style="font-family: 'Instrument Serif', serif; font-size: 3rem; margin-bottom: 1rem;">System.</div>
+            <div style="color: var(--ds-text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Inspired by Renok, Aluro, and AnimeJS aesthetics.</div>
+            <div style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Built with Webflow IX2.</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="renok.webflow.io/assets/jquery-3_3df339dff0ee.js" type="text/javascript"></script>
+    <script src="renok.webflow.io/assets/webflow_c49af6bd7cca.js" type="text/javascript"></script>
+    <script src="renok.webflow.io/assets/webflow_19829a3a365a.js" type="text/javascript"></script>
+    <script src="renok.webflow.io/assets/webflow_2f13b1d0433e.js" type="text/javascript"></script>
+    
+    <!-- Custom Entrance Animations Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple GSAP-like entrance stagger for elements
+            setTimeout(() => {
+                const nav = document.querySelector('[data-w-id="nav-anim"]');
+                if(nav) {
+                    nav.style.transition = "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+                    nav.style.opacity = "1";
+                    nav.style.transform = "translateY(0)";
+                }
+
+                const badge = document.querySelector('[data-w-id="hero-badge"]');
+                if(badge) {
+                    badge.style.transition = "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s";
+                    badge.style.opacity = "1";
+                    badge.style.transform = "translateY(0)";
+                }
+
+                const btn2 = document.querySelector('[data-w-id="hero-btn-2"]');
+                if(btn2) {
+                    btn2.style.transition = "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s";
+                    btn2.style.opacity = "1";
+                    btn2.style.transform = "translateY(0)";
+                }
+            }, 100);
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transition = "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const cards = document.querySelectorAll('.ds-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = "0";
+                card.style.transform = "translateY(30px)";
+                card.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
