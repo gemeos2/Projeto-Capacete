@@ -523,14 +523,15 @@
 
         .rt-button:hover .rt-button-background-circle {
             transform: scale(90);
-            background-color: #ff4b4b; /* Default red expansion */
+            background-color: #ff4b4b;
+            /* Default red expansion */
         }
 
         /* Specific override for the last button to expand in black */
         #add-to-cart-btn:hover .rt-button-background-circle {
             background-color: #000000;
         }
-        
+
         #add-to-cart-btn:hover .rt-button-text {
             color: #ffffff !important;
         }
@@ -542,7 +543,7 @@
             flex-direction: column;
             justify-content: center;
         }
-        
+
         .rt-button-full-wrap {
             position: relative;
             z-index: 2;
@@ -626,7 +627,7 @@
 
         <!-- Floating Island Header / Navbar -->
         <header
-            class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-[1200px] px-4 md:px-8 flex justify-between items-center transition-all duration-300"
+            class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-full max-w-[1200px] px-4 md:px-8 flex justify-between items-center transition-all duration-300"
             id="navbar">
 
             <!-- Logo Island -->
@@ -698,7 +699,7 @@
                 <div
                     class="video-container absolute inset-y-0 right-0 w-full md:w-[65%] z-0 [animation:fadeSlideIn_1.2s_ease-out_0.1s_both] animate-on-scroll">
                     <canvas id="hero-canvas"
-                        class="w-full h-full object-contain object-center md:object-right scale-[1.5] md:scale-100 translate-y-[-12vh] md:translate-y-[-5vh]"></canvas>
+                        class="w-full h-full object-contain object-center md:object-right scale-[1.5] md:scale-100 translate-y-[-12vh] md:translate-y-0"></canvas>
                 </div>
 
                 <!-- 2. Camada Intermediária: Degradê e Efeitos -->
@@ -719,9 +720,9 @@
                 </div>
 
                 <!-- 3. Camada de Conteúdo: Textos e Botões -->
-                <div class="container mx-auto px-6 md:px-12 relative z-30 flex items-start h-full pt-28 md:pt-44">
+                <div class="container mx-auto px-6 md:px-12 lg:px-20 relative z-30 flex items-center h-full pt-20 md:pt-0">
                     <div id="hero-text-content"
-                        class="w-full md:w-[35%] flex flex-col justify-center md:justify-start items-center md:items-start text-center md:text-left relative z-30">
+                        class="w-full md:w-[40%] flex flex-col justify-center items-center md:items-start text-center md:text-left relative z-30">
 
                         <!-- Pingo Effect Container -->
                         <div class="pingo-container opacity-60">
@@ -799,77 +800,75 @@
 
                 </div>
 
-                <!-- Infinite Marquee Section (Moved inside Hero for immediate visibility) -->
-                <div class="absolute bottom-[18vh] md:bottom-20 left-0 w-full z-30">
-                    <style>
-                        @keyframes smoothCarousel {
-                            0% {
-                                transform: translateX(0);
-                            }
-
-                            100% {
-                                transform: translateX(-50%);
-                            }
-                        }
-
-                        .carousel-wrapper {
-                            animation: smoothCarousel 30s linear infinite;
-                            width: max-content;
-                        }
-
-                        .marquee-item {
-                            font-family: 'Inter Tight', sans-serif;
-                            font-size: 1.5rem;
-                            font-weight: 700;
-                            letter-spacing: 0.05em;
-                            color: #a1a1aa;
-                            opacity: 0.5;
-                            transition: all 0.3s ease;
-                            white-space: nowrap;
-                        }
-
-                        .marquee-item:hover {
-                            opacity: 1;
-                            color: #ffffff;
-                            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-                        }
-                    </style>
-                    <div class="text-center mb-6">
-                        <p
-                            class="uppercase text-[10px] font-semibold text-ds-text-secondary tracking-[0.2em] font-tight opacity-50">
-                            CONFIADO POR EQUIPES DE ELITE
-                        </p>
-                    </div>
-                    <div class="overflow-hidden relative">
-                        <div
-                            style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
-                            <div class="carousel-wrapper flex gap-x-12 lg:gap-x-24">
-                                <div class="flex items-center gap-x-12 lg:gap-x-24 shrink-0">
-                                    <span class="marquee-item">DUCATI LENOVO</span>
-                                    <span class="marquee-item">MM93</span>
-                                    <span class="marquee-item">VR46 RACING</span>
-                                    <span class="marquee-item">FG49</span>
-                                    <span class="marquee-item">BK8 GRESINI</span>
-                                    <span class="marquee-item">AM 73</span>
-                                </div>
-                                <div class="flex items-center gap-x-12 lg:gap-x-24 shrink-0" aria-hidden="true">
-                                    <span class="marquee-item">DUCATI LENOVO</span>
-                                    <span class="marquee-item">MM93</span>
-                                    <span class="marquee-item">VR46 RACING</span>
-                                    <span class="marquee-item">FG49</span>
-                                    <span class="marquee-item">BK8 GRESINI</span>
-                                    <span class="marquee-item">AM 73</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </section>
         </div>
 
+        <!-- Infinite Marquee Section (As a separate section for clean flow) -->
+        <section class="relative py-12 md:py-20 bg-ds-bg z-20 overflow-hidden">
+            <style>
+                @keyframes smoothCarousel {
+                    0% {
+                        transform: translateX(0);
+                    }
+
+                    100% {
+                        transform: translateX(-50%);
+                    }
+                }
+
+                .carousel-wrapper {
+                    animation: smoothCarousel 30s linear infinite;
+                    width: max-content;
+                }
+
+                .marquee-item {
+                    font-family: 'Inter Tight', sans-serif;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    letter-spacing: 0.05em;
+                    color: #a1a1aa;
+                    opacity: 0.5;
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                }
+
+                .marquee-item:hover {
+                    opacity: 1;
+                    color: #ffffff;
+                    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+                }
+            </style>
+            <div class="text-center mb-6">
+                <p class="uppercase text-[10px] font-semibold text-ds-text-secondary tracking-[0.2em] font-tight opacity-50">
+                    CONFIADO POR EQUIPES DE ELITE
+                </p>
+            </div>
+            <div class="overflow-hidden relative">
+                <div style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+                    <div class="carousel-wrapper flex gap-x-12 lg:gap-x-24">
+                        <div class="flex items-center gap-x-12 lg:gap-x-24 shrink-0">
+                            <span class="marquee-item">DUCATI LENOVO</span>
+                            <span class="marquee-item">MM93</span>
+                            <span class="marquee-item">VR46 RACING</span>
+                            <span class="marquee-item">FG49</span>
+                            <span class="marquee-item">BK8 GRESINI</span>
+                            <span class="marquee-item">AM 73</span>
+                        </div>
+                        <div class="flex items-center gap-x-12 lg:gap-x-24 shrink-0" aria-hidden="true">
+                            <span class="marquee-item">DUCATI LENOVO</span>
+                            <span class="marquee-item">MM93</span>
+                            <span class="marquee-item">VR46 RACING</span>
+                            <span class="marquee-item">FG49</span>
+                            <span class="marquee-item">BK8 GRESINI</span>
+                            <span class="marquee-item">AM 73</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Seção de Features Interativas (Apple Style Accordion) -->
-        <section id="specs" class="features-section relative z-20 -mt-20 md:-mt-40">
+        <section id="specs" class="features-section relative z-20">
             <div class="container mx-auto px-6 md:px-12">
 
                 <!-- Layout Desktop (Visível apenas em md+) -->
@@ -1270,8 +1269,10 @@
                             style="background-color: #000000; border: none; padding: 14px 40px; display: flex; align-items: center; justify-content: center; position: relative;">
                             <div class="rt-button-full-wrap">
                                 <div class="w-layout-vflex rt-button-text-wrap">
-                                    <div class="rt-button-text rt-text-one" style="color: #ffffff; font-weight: 600;">Adicionar ao Carrinho</div>
-                                    <div class="rt-button-text rt-text-two" style="color: #ffffff; font-weight: 600;">Adicionar ao Carrinho</div>
+                                    <div class="rt-button-text rt-text-one" style="color: #ffffff; font-weight: 600;">
+                                        Adicionar ao Carrinho</div>
+                                    <div class="rt-button-text rt-text-two" style="color: #ffffff; font-weight: 600;">
+                                        Adicionar ao Carrinho</div>
                                 </div>
                                 <div class="rt-button-background-circle"></div>
                             </div>
@@ -1305,13 +1306,12 @@
     <!-- ===== CART DRAWER ===== -->
     <div id="cart-overlay" class="fixed inset-0 z-[200] hidden">
         <!-- Backdrop -->
-        <div id="cart-backdrop"
-            class="absolute inset-0 bg-black/80 opacity-0 transition-opacity duration-300"></div>
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/80 opacity-0 transition-opacity duration-300"></div>
         <!-- Panel -->
         <aside id="cart-panel"
             class="absolute right-0 top-0 h-full w-full sm:w-[420px] flex flex-col translate-x-full transition-transform duration-500 will-change-transform"
-            style="background: #0a0a0a; border-left: 1px solid rgba(255,255,255,0.07); box-shadow: -10px 0 30px rgba(0,0,0,0.5);" role="dialog"
-            aria-modal="true" aria-label="Carrinho">
+            style="background: #0a0a0a; border-left: 1px solid rgba(255,255,255,0.07); box-shadow: -10px 0 30px rgba(0,0,0,0.5);"
+            role="dialog" aria-modal="true" aria-label="Carrinho">
 
             <!-- Header -->
             <div class="flex items-center justify-between px-6 h-16"
@@ -1706,10 +1706,10 @@
             function openCart() {
                 cartOverlay.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
-                
+
                 // Pause helmet video for performance
                 const v = document.getElementById('helmetVideo');
-                if(v) v.pause();
+                if (v) v.pause();
 
                 requestAnimationFrame(() => {
                     cartBackdrop.style.opacity = '1';
@@ -1720,10 +1720,10 @@
                 cartBackdrop.style.opacity = '0';
                 cartPanel.style.transform = 'translateX(100%)';
                 document.body.style.overflow = '';
-                
+
                 // Resume helmet video
                 const v = document.getElementById('helmetVideo');
-                if(v) v.play();
+                if (v) v.play();
 
                 setTimeout(() => cartOverlay.classList.add('hidden'), 500);
             }
